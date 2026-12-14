@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>32-Maktab | Xush kelibsiz — 2027-yil muborak!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #050816;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Jonli Aurora fon */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #0f172a 0%, #050816 72%);
+    }
+    .aurora-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(115px);
+      opacity: 0.45;
+      animation: floatAurora 16s ease-in-out infinite alternate;
+    }
+    .blob-1 {
+      width: 680px;
+      height: 680px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      top: -160px;
+      left: -130px;
+    }
+    .blob-2 {
+      width: 620px;
+      height: 620px;
+      background: linear-gradient(135deg, #06b6d4, #10b981);
+      bottom: -160px;
+      right: -120px;
+      animation-delay: -5s;
+    }
+    .blob-3 {
+      width: 520px;
+      height: 520px;
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      top: 35%;
+      left: 35%;
+      opacity: 0.25;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatAurora {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(65px, -40px) scale(1.12); }
+      100% { transform: translate(-45px, 50px) scale(0.95); }
+    }
+
+    /* Kirish ekrani */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #0f172a 0%, #030712 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+    #intro-overlay.hidden-intro {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-glow-text {
+      background: linear-gradient(90deg, #fde047, #ffffff, #38bdf8, #fde047);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineText 4s linear infinite;
+    }
+    @keyframes shineText {
+      to { background-position: 250% center; }
+    }
+
+    /* Kattalashtirilgan shisha kartalar */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
+      transition: all 0.35s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-6px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- Aurora fon -->
+  <div class="aurora-bg">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+  </div>
+
+  <!-- Qor yog'ishi kanvasi -->
+  <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+  <!-- KIRISH EKRANI (Xush kelibsiz + Ikki yondan salyut + 2027-yil tabrigi) -->
+  <div id="intro-overlay">
+    <canvas id="fireworks-canvas" class="fixed inset-0 pointer-events-none"></canvas>
+    <div class="relative z-20 text-center px-6 max-w-4xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-300 text-lg md:text-xl font-bold mb-6 animate-bounce">
+        🎆 Bayramona tabrik 🎆
+      </div>
+      <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight intro-glow-text leading-tight mb-5">
+        XUSH KELIBSIZ!
+      </h1>
+      <p class="text-2xl sm:text-4xl md:text-5xl font-bold text-white mb-5 drop-shadow-lg">
+        Kirib kelayotgan <span class="text-amber-300">2027-yil</span> muborak bo‘lsin!
+      </p>
+      <p class="text-xl sm:text-2xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+        32-maktabning yangilangan media va yangiliklar sahifasiga marhamat!
+      </p>
+      <button onclick="enterSite()" class="px-11 py-5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-xl md:text-2xl shadow-2xl shadow-sky-500/30 transition transform hover:scale-105 active:scale-95 cursor-pointer">
+        Saytga kirish →
+      </button>
+    </div>
+  </div>
+
+  <!-- YUQORI MENYU (Kattalashtirilgan) -->
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-slate-950/75 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-2xl font-extrabold text-white shadow-lg">
+          32
+        </div>
+        <div>
+          <span class="text-2xl md:text-3xl font-extrabold tracking-tight text-white block">32-Maktab</span>
+          <span class="text-sm md:text-base text-sky-300 font-semibold">2027-yil muborak bo‘lsin! ❄️</span>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-3 sm:gap-4">
+        <a href="#media-section" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-base md:text-lg transition">
+          🎬 Videolar
+        </a>
+        <button id="snow-toggle" onclick="toggleSnow()" class="px-5 py-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 font-bold text-base md:text-lg transition cursor-pointer">
+          ❄️ Qor: Yoniq
+        </button>
+        <button onclick="replayIntro()" class="px-5 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 font-bold text-base md:text-lg transition cursor-pointer">
+          🎆 Salyut
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ASOSIY SAHIFA (Kattalashtirilgan) -->
+  <main class="relative z-20 max-w-7xl mx-auto px-6 pt-12 pb-24">
+    <section class="glass-card rounded-3xl p-8 sm:p-14 mb-16 text-center">
+      <div class="inline-block px-5 py-2 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-base md:text-lg font-bold mb-6">
+        ✨ Kirib kelayotgan 2027-yil muborak bo‘lsin!
+      </div>
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+        32-Maktab — <span class="text-sky-400">Yorqin lahzalar</span> va yangi yutuqlar
+      </h2>
+      <p class="text-xl sm:text-2xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-10">
+        Maktab hayotidagi eng chiroyli lavhalar, bayram tabriklari va qiziqarli videolarni katta ekranda tomosha qiling.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <div class="text-4xl md:text-5xl font-extrabold text-sky-400 mb-2">1 200+</div>
+          <div class="text-lg sm:text-xl text-slate-300 font-medium">O‘quvchilar</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <div class="text-4xl md:text-5xl font-extrabold text-amber-300 mb-2">2027</div>
+          <div class="text-lg sm:text-xl text-slate-300 font-medium">Yangi yil muborak!</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <div class="text-4xl md:text-5xl font-extrabold text-emerald-400 mb-2">HD</div>
+          <div class="text-lg sm:text-xl text-slate-300 font-medium">Video lavhalar</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO VA MEDIA KARTALAR (Katta formatda) -->
+    <section id="media-section">
+      <div class="mb-10">
+        <h3 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-3">
+          Video va Fotolavhalar
+        </h3>
+        <p class="text-lg sm:text-xl text-slate-300">
+          O‘quvchilar tomonidan tayyorlangan videolar va lavhalar
+        </p>
+      </div>
+
+      <div id="media-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-10"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-20 border-t border-white/10 bg-slate-950/80 py-10 text-center px-6">
+    <p class="text-xl sm:text-2xl font-bold text-white mb-2">
+      32-Maktab • Kirib kelayotgan 2027-yil muborak bo‘lsin! 🎄🎆
+    </p>
+    <p class="text-base sm:text-lg text-slate-400">
+      Barcha yangiliklar va lavhalar bir joyda
+    </p>
+  </footer>
+
+  <script>
+    // =========================================================
+    // SIZ YUBORGAN VIDEO, SARLAVHA VA IZOHLAR SHU YERGA QO'SHILDI
+    // =========================================================
+    const PRELOADED_MEDIA = [
+      {
+        type: "video",
+        title: '8-"B" sinf: Orol dengizining qurishi',
+        desc: 'O‘quvchilar ishtirokida Orol dengizining qurishi, ekologik oqibatlar hamda tabiat va suvni asrashga bag‘ishlangan videolavha. "Orolga bir daqiqa, tabiatga bir umr."',
+        src: "video_1.mp4"
+      },
+      {
+        type: "video",
+        title: '7-"A" sinf: Bayroq tasdiqlangan kun uchun videorolik',
+        desc: '7-"A" sinf o‘quvchilari tomonidan Davlat bayrog‘i qabul qilingan kunga bag‘ishlab tayyorlangan bayramona va vatanparvarlik ruhidagi videorolik.',
+        src: "video_2.mp4"
+      }
+    ];
+
+    function renderMedia() {
+      const grid = document.getElementById("media-grid");
+      grid.innerHTML = "";
+
+      PRELOADED_MEDIA.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "glass-card rounded-3xl overflow-hidden flex flex-col";
+
+        const mediaHtml = item.src
+          ? (item.type === "image"
+              ? `<img src="${item.src}" alt="${item.title}" class="w-full h-80 sm:h-96 object-cover" />`
+              : `<video controls playsinline preload="metadata" class="w-full h-80 sm:h-96 object-cover bg-black">
+                   <source src="${item.src}" type="video/mp4">
+                   Brauzeringiz videoni qo‘llab-quvvatlamaydi.
+                 </video>`)
+          : `<div class="w-full h-80 sm:h-96 bg-gradient-to-br from-slate-800 to-slate-900 flex flex-col items-center justify-center p-8 text-center border-b border-white/10">
+               <span class="text-6xl mb-4">🎬</span>
+               <p class="text-2xl font-bold text-sky-300">Video qo‘shilishga tayyor</p>
+               <p class="text-lg text-slate-400 mt-2">Video fayl yoki havola yuborishingiz bilan ko‘rinadi</p>
+             </div>`;
+
+        card.innerHTML = `
+          ${mediaHtml}
+          <div class="p-8 sm:p-10 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-4 py-1.5 rounded-full bg-sky-500/20 text-sky-300 text-sm sm:text-base font-bold mb-4">
+                ${item.type === "image" ? "🖼️ Rasm" : "🎥 Video"}
+              </span>
+              <h4 class="text-2xl sm:text-3xl font-extrabold text-white mb-4 leading-snug">
+                ${item.title}
+              </h4>
+              <p class="text-lg sm:text-xl text-slate-300 leading-relaxed">
+                ${item.desc}
+              </p>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    renderMedia();
+
+    // =========================================================
+    // QOR YOG'ISHI EFFEKTI
+    // =========================================================
+    const snowCanvas = document.getElementById("snow-canvas");
+    const sCtx = snowCanvas.getContext("2d");
+    let snowEnabled = true;
+    let snowflakes = [];
+
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+
+    for (let i = 0; i < 115; i++) {
+      snowflakes.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 3.5 + 1.2,
+        d: Math.random() * 1.4 + 0.5,
+        drift: Math.random() * 0.8 - 0.4
+      });
+    }
+
+    function drawSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      if (snowEnabled) {
+        sCtx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        sCtx.beginPath();
+        for (const f of snowflakes) {
+          sCtx.moveTo(f.x, f.y);
+          sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d;
+          f.x += f.drift;
+          if (f.y > snowCanvas.height) {
+            f.y = -5;
+            f.x = Math.random() * snowCanvas.width;
+          }
+        }
+        sCtx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    function toggleSnow() {
+      snowEnabled = !snowEnabled;
+      document.getElementById("snow-toggle").textContent = snowEnabled ? "❄️ Qor: Yoniq" : "❄️ Qor: O‘chiq";
+    }
+
+    // =========================================================
+    // IKKI YONDAN SALYUT EFFEKTI
+    // =========================================================
+    const fwCanvas = document.getElementById("fireworks-canvas");
+    const fCtx = fwCanvas.getContext("2d");
+    let particles = [];
+    let fwActive = true;
+
+    function resizeFw() {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeFw);
+    resizeFw();
+
+    const colors = ["#fde047", "#38bdf8", "#f472b6", "#4ade80", "#fb923c", "#c084fc", "#ffffff"];
+
+    function launchSideBurst(fromLeft) {
+      const originX = fromLeft ? fwCanvas.width * 0.14 : fwCanvas.width * 0.86;
+      const originY = fwCanvas.height * (0.25 + Math.random() * 0.35);
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      for (let i = 0; i < 65; i++) {
+        const angle = (Math.PI * 2 * i) / 65 + (Math.random() * 0.15);
+        const speed = Math.random() * 6 + 2.5;
+        particles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: Math.random() > 0.3 ? color : "#ffffff",
+          size: Math.random() * 3.2 + 1.5
+        });
+      }
+    }
+
+    function animateFireworks() {
+      fCtx.fillStyle = "rgba(3, 7, 18, 0.2)";
+      fCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.alpha -= 0.015;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        fCtx.save();
+        fCtx.globalAlpha = p.alpha;
+        fCtx.fillStyle = p.color;
+        fCtx.beginPath();
+        fCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fCtx.fill();
+        fCtx.restore();
+      }
+
+      if (fwActive) requestAnimationFrame(animateFireworks);
+    }
+    animateFireworks();
+
+    setInterval(() => {
+      if (!fwActive) return;
+      launchSideBurst(true);
+      setTimeout(() => launchSideBurst(false), 320);
+    }, 1300);
+
+    launchSideBurst(true);
+    setTimeout(() => launchSideBurst(false), 250);
+
+    function enterSite() {
+      document.getElementById("intro-overlay").classList.add("hidden-intro");
+      setTimeout(() => {
+        fwActive = false;
+      }, 1000);
+    }
+
+    function replayIntro() {
+      fwActive = true;
+      document.getElementById("intro-overlay").classList.remove("hidden-intro");
+      animateFireworks();
+      launchSideBurst(true);
+      setTimeout(() => launchSideBurst(false), 250);
+    }
+  </script>
+</body>
+</html>
